@@ -1,0 +1,8 @@
+#ifndef SMV_RESOURCES_H
+#define SMV_RESOURCES_H
+
+#define IDR_SMV_7ZA 101
+#define IDR_SMV_7ZA_LICENSE 102
+#define IDR_SMV_GHIDRA_SCRIPT 201
+
+#endif /* SMV_RESOURCES_H */

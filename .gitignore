@@ -1,0 +1,26 @@
+# Build outputs (compiled binaries and intermediate objects)
+/bin/
+/build/
+/baseline.txt
+/settings.ini
+
+# Local test / scratch artifacts
+/_*
+/debug.log
+/git-login.log
+
+# Large unrelated files and third-party installers in the workspace
+/*.exe
+/*.zip
+/*.jpeg
+/*.log
+/eth_*.txt
+/layout.json
+/huawei_logs/
+/risk-engine/
+
+# Common compiler leftovers
+*.obj
+*.pdb
+*.ilk
+/.vs/

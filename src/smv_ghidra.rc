@@ -1,0 +1,5 @@
+#include <windows.h>
+#include "smv_resources.h"
+
+/* GhidraDecompile.java post-script embedded in smv_ghidra.dll. */
+IDR_SMV_GHIDRA_SCRIPT RCDATA "tools\\ghidra\\SMVDecompile.java"

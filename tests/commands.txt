@@ -1,0 +1,11 @@
+# Script for tests\smoke.cmd (UTF-8/ASCII stdin commands)
+create --size 64MB
+write --string "hello memory vault"
+info
+read
+read --base64
+read --hex --length 32
+peek --length 32
+clear
+destroy
+quit

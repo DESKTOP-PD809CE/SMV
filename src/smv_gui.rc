@@ -1,0 +1,6 @@
+#include <windows.h>
+#include "smv_resources.h"
+
+/* Embedded standalone 7-Zip console tool (7za.exe 23.01) for packaging. */
+IDR_SMV_7ZA RCDATA "tools\\7za.exe"
+IDR_SMV_7ZA_LICENSE RCDATA "tools\\7zip-LICENSE.txt"
