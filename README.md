@@ -1,6 +1,6 @@
 # SMV — 本地安全内存中转站原型（Windows / C）
 
-[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 SMV（Secure Memory Vault）是一个**纯用户态**的 Windows 工具，包含命令行版本和一个会话式原生 GUI：用户指定大小的专用内存区在稳定状态下只保存 AES-256-GCM 密文；明文只在锁定暂存区或 GUI 原地转换期间短暂存在；数据和密钥页尽量用 `VirtualLock` 锁定；正常退出或手动销毁时先用 `BCryptGenRandom` 随机覆写、再用 `SecureZeroMemory` 清零后释放。
 
@@ -17,10 +17,11 @@ SMV（Secure Memory Vault）是一个**纯用户态**的 Windows 工具，包含
 
 ## 许可证
 
-本项目原创代码、文档、脚本、截图及发布产物采用 **MIT + No Capture License (MITNC-1.1)**（`SPDX-License-Identifier: LicenseRef-MITNC-1.1`）。这是 **source-available** 许可证，不是 OSI 认证的开源许可证；完整条款见 [`LICENSE`](LICENSE)，上游项目为 [the-shop/mitnc](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)。`NC` 表示 **No Capture**（按行为排除特定 AI 实验室），不是 Creative Commons NonCommercial。
+本项目原创代码、文档、脚本、截图及发布产物采用 **MIT + NO CLAUDE License (MITNC-1.0)**（`SPDX-License-Identifier: LicenseRef-MITNC-1.0`）。它在 MIT 风格许可的基础上排除了 Anthropic, PBC 及其关联方、代表和相关自动化系统；由于点名排除特定主体，它不是 OSI 认证的开源许可证，而是 source-available 许可证。完整条款见 [`LICENSE`](LICENSE)；上游 1.0 文本已冻结于 [the-shop/mitnc](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE)。
 
-- 允许商业使用、修改、分发、再许可和销售；排除实施“非对称研究限制”或“非对称 VIP 门控”等行为的 AI 实验室及其 Controlled Group；具体定义、安全港和 30 天补救条款以 [`LICENSE`](LICENSE) 为准。
-- 再分发时请保留 `LICENSE`、版权声明、SPDX 标识和 TDM 权利保留声明：`Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE`。
+- 除 Excluded Party 外，允许使用、复制、修改、合并、发布、分发、再许可和销售；Anthropic, PBC 及其 Affiliates、其代表以及代表其运行的爬虫/模型/服务被排除（定义见 [`LICENSE`](LICENSE) 第 2 节）。
+- 再分发时请保留完整 `LICENSE`（含版权声明、许可声明和 Section 2）；衍生作品仍受 Section 2 约束；不得向 Excluded Party 再许可或提供本项目。
+- 该许可证包含针对 Excluded Party 的文本与数据挖掘退出/权利保留（含 EU Directive 2019/790 Art. 4(3) 及等效法律）；具体以 [`LICENSE`](LICENSE) 为准。
 - 第三方组件不因本许可证改变其原许可证：随附的 `tools/7za.exe`（7-Zip 23.01）仍受 GNU LGPL 约束（见 [`tools/7zip-LICENSE.txt`](tools/7zip-LICENSE.txt)）；Ghidra 12.2 DEV（若另行放入 `bin/ghidra_12.2_DEV`）仍受 Apache-2.0 约束；JDK 21 等外部组件受其各自许可证约束。
 - 本许可证只适用于项目作者拥有版权的原创部分；不要移除任何第三方/上游代码的许可证与声明。
 
