@@ -1,5 +1,7 @@
 # SMV — 本地安全内存中转站原型（Windows / C）
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
+
 SMV（Secure Memory Vault）是一个**纯用户态**的 Windows 工具，包含命令行版本和一个会话式原生 GUI：用户指定大小的专用内存区在稳定状态下只保存 AES-256-GCM 密文；明文只在锁定暂存区或 GUI 原地转换期间短暂存在；数据和密钥页尽量用 `VirtualLock` 锁定；正常退出或手动销毁时先用 `BCryptGenRandom` 随机覆写、再用 `SecureZeroMemory` 清零后释放。
 
 本项目**没有内核驱动**。`VirtualLock`、Windows CNG（`BCrypt` / `NCrypt`）、TPM 密钥存储提供程序都在用户态提供，需求不需要驱动；因此也避免了驱动签名、内核崩溃风险和额外的攻击面。
@@ -12,6 +14,15 @@ SMV（Secure Memory Vault）是一个**纯用户态**的 Windows 工具，包含
 - 预编译的 Windows 产物单独放在 GitHub Releases 中（`smv.exe`、`smv_gui.exe`、`smv_ghidra.dll`），不随源码分支提交。
 - 反编译功能需要额外准备 Ghidra 12.2 DEV 与 JDK 21：从发布说明/上游取得 Ghidra 后放到 `bin\ghidra_12.2_DEV`，并安装 JDK 21。Git 仓库不包含约 0.87 GB 的 Ghidra 发行版。
 - 源码构建仍使用 `build.cmd`；签名脚本 [`tools/sign-smv.ps1`](tools/sign-smv.ps1) 和公开证书 [`tools/smv-codesign.cer`](tools/smv-codesign.cer) 随源码仓库提供。
+
+## 许可证
+
+本项目原创代码、文档、脚本、截图及发布产物采用 **MIT + No Capture License (MITNC-1.1)**（`SPDX-License-Identifier: LicenseRef-MITNC-1.1`）。这是 **source-available** 许可证，不是 OSI 认证的开源许可证；完整条款见 [`LICENSE`](LICENSE)，上游项目为 [the-shop/mitnc](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)。`NC` 表示 **No Capture**（按行为排除特定 AI 实验室），不是 Creative Commons NonCommercial。
+
+- 允许商业使用、修改、分发、再许可和销售；排除实施“非对称研究限制”或“非对称 VIP 门控”等行为的 AI 实验室及其 Controlled Group；具体定义、安全港和 30 天补救条款以 [`LICENSE`](LICENSE) 为准。
+- 再分发时请保留 `LICENSE`、版权声明、SPDX 标识和 TDM 权利保留声明：`Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE`。
+- 第三方组件不因本许可证改变其原许可证：随附的 `tools/7za.exe`（7-Zip 23.01）仍受 GNU LGPL 约束（见 [`tools/7zip-LICENSE.txt`](tools/7zip-LICENSE.txt)）；Ghidra 12.2 DEV（若另行放入 `bin/ghidra_12.2_DEV`）仍受 Apache-2.0 约束；JDK 21 等外部组件受其各自许可证约束。
+- 本许可证只适用于项目作者拥有版权的原创部分；不要移除任何第三方/上游代码的许可证与声明。
 
 ## 1. 交付内容
 
